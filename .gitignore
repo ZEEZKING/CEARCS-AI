@@ -1,0 +1,384 @@
+# =============================================================================
+# CEARCS — Campus Emergency Alert and Response Coordination System
+# .gitignore — Production-grade, covering .NET 10, React/Vite, Firebase,
+#              Telegram, PostgreSQL, Visual Studio, VS Code, Rider, Docker.
+# =============================================================================
+
+
+# =============================================================================
+# .NET — Build Outputs
+# Never commit compiled binaries, intermediate objects, or publish artifacts.
+# =============================================================================
+
+docs 
+
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Pp]ublish/
+out/
+
+# Test result files
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResults/
+
+# NuGet package output
+*.nupkg
+*.snupkg
+
+# NuGet fallback folder — large, fully restorable via `dotnet restore`
+packages/
+!packages/repositories.config
+
+# NuGet lock file (only commit this if you intentionally lock versions)
+# packages.lock.json
+
+# MSBuild cache / incremental build state
+*.cache
+project.lock.json
+project.fragment.lock.json
+artifacts.json
+
+# Crash dumps
+*.dmp
+
+
+# =============================================================================
+# .NET — Debug & Symbol Files
+# PDB files are generated at build time; no need to track them.
+# =============================================================================
+
+*.pdb
+*.ilk
+*.map
+
+
+# =============================================================================
+# .NET — User-specific Project Files
+# These are per-developer overrides and must not be shared.
+# =============================================================================
+
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.opensdf
+*.opendb
+*.sdf
+*.VC.db
+*.VC.opendb
+
+
+# =============================================================================
+# .NET — Roslyn / Analyzer / Code Coverage
+# =============================================================================
+
+.sonarqube/
+coverage*/
+CoverageReport/
+*.coverage
+*.coveragexml
+lcov.info
+
+
+# =============================================================================
+# .NET — Publish Profiles
+# Publish profiles often contain environment-specific settings or credentials.
+# =============================================================================
+
+**/Properties/PublishProfiles/
+*.pubxml
+*.pubxml.user
+!**/Properties/PublishProfiles/FolderProfile.pubxml.example
+
+
+# =============================================================================
+# .NET — Temporary / Generated Files
+# =============================================================================
+
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak~
+*~
+
+
+# =============================================================================
+# Visual Studio — IDE Files
+# The .vs/ directory holds per-machine IDE state, not source.
+# =============================================================================
+
+.vs/
+*.sln.docstates
+*.vsidx
+
+# Visual Studio Code Metrics
+CodeMetricsResult.xml
+
+# Timing profiles
+*.psess
+*.vsp
+*.vspx
+
+# ReSharper per-project settings that should not be shared
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Solution-level JustCode settings
+.JustCode
+
+
+# =============================================================================
+# JetBrains Rider — IDE Files
+# =============================================================================
+
+.idea/
+*.sln.iml
+
+# Rider workspace files
+.idea/.idea.*/
+
+
+# =============================================================================
+# VS Code — IDE Files
+# =============================================================================
+
+.vscode/
+!.vscode/extensions.json
+!.vscode/recommended-extensions.json
+
+
+# =============================================================================
+# Application Secrets & Environment-Specific Configuration
+#
+# IMPORTANT:
+#   - appsettings.json          → IGNORE (contains local secrets / connection strings)
+#   - appsettings.example.json  → KEEP (safe template)
+#   - appsettings.Development.* → IGNORE (may contain dev DB passwords, keys)
+#   - appsettings.Local.*       → IGNORE (per-developer overrides)
+#   - secrets.json              → IGNORE (.NET User Secrets plaintext file)
+#
+# Use environment variables or a secrets manager (Azure Key Vault, AWS Secrets
+# Manager, etc.) for all production secrets.
+# =============================================================================
+
+appsettings.json
+**/appsettings.json
+appsettings.Development.json
+appsettings.Development.*.json
+appsettings.Local.json
+appsettings.Local.*.json
+appsettings.Production.json
+
+# .NET User Secrets (stored outside the repo by default, but guard anyway)
+secrets.json
+**/secrets.json
+
+
+# =============================================================================
+# Firebase Credentials
+# Service account keys grant full Firebase Admin access.
+# NEVER commit them to version control.
+# Store them outside the repository or in a secrets manager.
+# =============================================================================
+
+firebase-adminsdk.json
+firebase-adminsdk-*.json
+*firebase-adminsdk*.json
+**/*firebase-adminsdk*.json
+
+# Any Google service account credential file
+*-service-account.json
+*serviceaccount*.json
+google-credentials.json
+google-services.json
+
+
+# =============================================================================
+# Environment Files (.env)
+# These often contain API keys, connection strings, and other secrets.
+# The .env.example file is safe to commit — it documents required variables.
+# =============================================================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+
+
+# =============================================================================
+# EF Core — Migrations
+#
+# KEEP:   Migration source files (e.g. 20240101_InitialCreate.cs)
+# KEEP:   DbContextModelSnapshot.cs
+# IGNORE: *.Designer.cs — auto-generated migration metadata, fully
+#         regenerated by `dotnet ef migrations add`. Committing these adds
+#         noise without value and can cause merge conflicts.
+# =============================================================================
+
+**/Migrations/*.Designer.cs
+
+
+# =============================================================================
+# Database Dump Files
+# Never commit database backups — they may contain sensitive data.
+# =============================================================================
+
+*.bak
+*.backup
+*.dump
+*.sql
+!**/Migrations/**/*.sql
+
+
+# =============================================================================
+# Logs
+# Application and system log files are runtime artifacts.
+# =============================================================================
+
+logs/
+*.log
+*.log.*
+nohup.out
+
+# Windows Event Log export
+*.evtx
+
+
+# =============================================================================
+# Node.js / React / Vite (planned frontend)
+# =============================================================================
+
+# Dependency directory — fully restored via `npm install` / `yarn`
+node_modules/
+
+# Vite build output
+dist/
+build/
+.vite/
+
+# Test coverage output
+coverage/
+
+# Storybook build
+storybook-static/
+
+# Parcel cache
+.parcel-cache/
+
+# Next.js (if applicable in future)
+.next/
+out/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# npm / yarn / pnpm lock file notes:
+#   Commit ONE of: package-lock.json, yarn.lock, pnpm-lock.yaml
+#   The others can be ignored if not in use.
+
+
+# =============================================================================
+# Packaging
+# =============================================================================
+
+*.tgz
+*.tar.gz
+*.zip
+
+
+# =============================================================================
+# OS-Generated Files
+# These are created by the operating system and have no place in source control.
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+
+# =============================================================================
+# Docker — Runtime Data Volumes
+# Docker container data directories should not be tracked.
+# Compose files and Dockerfiles themselves should be committed.
+# =============================================================================
+
+docker-data/
+docker-volumes/
+.docker/
+
+
+# =============================================================================
+# SSL / TLS Certificates
+# Never commit private keys or self-signed certificates.
+# =============================================================================
+
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+*.crt
+!**/certs/README.md
+
+
+# =============================================================================
+# PRESERVE — Files that must always be tracked
+#
+# Explicitly un-ignore critical project files that broad patterns above
+# might accidentally catch. These are listed here for documentation clarity;
+# gitignore negations apply only where earlier rules would have matched.
+# =============================================================================
+
+# Solution files
+!*.sln
+!*.slnx
+
+# Project files
+!*.csproj
+!*.fsproj
+!*.vbproj
+
+# Base appsettings example template (safe to track)
+!appsettings.example.json
+
+# EF Core migration source files
+!**/Migrations/**/*.cs
+!**/Migrations/CEARCSDbContextModelSnapshot.cs
+
+# Example / template environment files
+!.env.example
+!.env.sample
+
+# SETUP and documentation
+!SETUP.md
+!README.md
+!docs/
+/src/CEARCS.Web/docs/backend-ai-rules.md
+/src/CEARCS.Web/docs
+/CEARCS_Frontend_Technical_Specification.md

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CEARCS.Application/CEARCS.Application.csproj" />
+    <Project Path="src/CEARCS.Domain/CEARCS.Domain.csproj" />
+    <Project Path="src/CEARCS.Infrastructure/CEARCS.Infrastructure.csproj" />
+    <Project Path="src/CEARCS.Web/CEARCS.Web.csproj" />
+  </Folder>
+</Solution>

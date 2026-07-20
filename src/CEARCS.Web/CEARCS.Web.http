@@ -1,0 +1,6 @@
+@CEARCS.Web_HostAddress = http://localhost:5271
+
+GET {{CEARCS.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
